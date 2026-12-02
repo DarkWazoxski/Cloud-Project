@@ -38,12 +38,18 @@ class new(db.Model):
 		self.content=content
 		self.date=date
 		self.image=image
+# Create database tables
+with app.app_context():
+    db.create_all()
 
 class admins(db.Model):
 	__tablename__="admins"
 	id = db.Column(db.Integer, primary_key=True)
 	username = db.Column(db.String(255), nullable=False)
 	password = db.Column(db.String(255), nullable=False)
+# Create database tables
+with app.app_context():
+    db.create_all()
 
 class department(db.Model):
 	__tablename__="departments"
@@ -52,7 +58,9 @@ class department(db.Model):
 	department_description = db.Column(db.Text, nullable=False)
 	department_link= db.Column(db.String(1000), nullable=False)
 
-
+# Create database tables
+with app.app_context():
+    db.create_all()
 
 
 
