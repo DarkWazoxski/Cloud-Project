@@ -1,8 +1,7 @@
 from datetime import date, datetime
 import os
-import uuid
 from werkzeug.utils import secure_filename
-from flask import Flask, render_template,url_for,redirect,session,request,flash, jsonify
+from flask import Flask, render_template,url_for,redirect,session,request,flash
 import secrets
 from flask_sqlalchemy import SQLAlchemy
 
@@ -13,10 +12,18 @@ app=Flask(__name__)
 app.config['UPLOAD_FOLDER'] = 'static/uploads'
 os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
 
-app.secret_key=secrets.token_hex(32)
+app.secret_key = os.environ.get(
+    "SECRET_KEY",
+    secrets.token_hex(32)
+)
 
-app.config['SQLALCHEMY_DATABASE_URI'] = 'postgresql://postgres:admin1234@localhost:5432/uni_site'
+app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get(
+    "DATABASE_URL",
+    "postgresql://postgres:admin1234@localhost:5432/uni_site"
+)
+
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+
 db = SQLAlchemy(app)
 
 class new(db.Model):
@@ -179,4 +186,4 @@ def edit_news(news_id):
 	
 
 if __name__=="__main__":
-	app.run(debug=True)
+	app.run()

@@ -1,0 +1,15 @@
+# Ignore Dockerfiles
+Dockerfile
+Dockerfile.*
+*.dockerfile
+
+# Ignore Docker Compose files
+docker-compose.yml
+docker-compose.*.yml
+compose.yaml
+compose.*.yaml
+
+# Ignore .dockerignore
+.dockerignore
+
+venv
